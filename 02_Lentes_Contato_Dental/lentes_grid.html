@@ -2,362 +2,254 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Lentes de Contato Dental — Grid 3×4</title>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@1&family=Jura:wght@300;400&family=Arsenal+SC&display=swap" rel="stylesheet">
+<title>Lentes de Contato Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@1&family=Jura:wght@300;400&family=Arsenal+SC&display=swap" rel="stylesheet">
 <style>
+    
 * { margin:0; padding:0; box-sizing:border-box; }
-body { background:#e8e4df; padding:48px 40px; font-family:'Jura',sans-serif; }
+body { background:#e8e4df; display:flex; justify-content:center;
+        align-items:flex-start; padding:40px; min-height:100vh; }
 
-header { text-align:center; margin-bottom:44px; }
-.eyebrow { font-family:'Arsenal SC',sans-serif; font-size:12px; letter-spacing:.28em; color:#c9a96e; margin-bottom:10px; }
-h1 { font-family:'Italiana',serif; font-size:36px; color:#3a2e24; font-weight:400; }
-.sub { font-size:13px; color:#9a8065; letter-spacing:.06em; margin-top:6px; }
-.rule { width:100px; height:1px; background:#c9a96e; margin:16px auto 0; }
+.post { width:1080px; height:1350px; position:relative;
+         overflow:hidden; flex-shrink:0; border-radius:2px;
+         box-shadow:0 8px 48px rgba(40,28,18,.20); }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:24px;
-  max-width:1440px;
-  margin:0 auto;
-}
+/* ── TEXTO ─────────────────────────────────── */
+.tp { background:#f8f6f3; }
+.tp .bg { position:absolute; inset:0;
+           background:radial-gradient(ellipse at 68% 28%,#ede8df 0%,#f8f6f3 68%); }
+.tp .top-lbl { position:absolute; top:72px; left:0; right:0; text-align:center;
+  font-family:'Arsenal SC',sans-serif; font-size:22px;
+  letter-spacing:.22em; color:#c9a96e; }
+.tp .rule-t { position:absolute; top:112px; left:50%; transform:translateX(-50%);
+  width:100px; height:1px; background:#c9a96e; }
+.tp .content { position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:0 100px; text-align:center; gap:0; }
+.tp .accent { font-family:'Instrument Serif',serif; font-style:italic;
+  font-size:58px; color:#9a8065; line-height:1.15; margin-bottom:8px; }
+.tp .headline { font-family:'Italiana',serif; font-size:114px; color:#3a2e24;
+  line-height:1.02; margin-bottom:34px; }
+.tp .rule-m { width:90px; height:1px; background:#c9a96e; margin-bottom:30px; }
+.tp .body { font-family:'Jura',sans-serif; font-weight:300; font-size:30px;
+  color:#7a6550; line-height:1.78; letter-spacing:.04em; }
+.tp .bot-lbl { position:absolute; bottom:64px; left:0; right:0; text-align:center;
+  font-family:'Arsenal SC',sans-serif; font-size:20px;
+  letter-spacing:.28em; color:#c0ad90; }
 
-/* ── POST BASE ── */
-.post {
-  width:100%;
-  aspect-ratio:1080/1350;
-  position:relative;
-  overflow:hidden;
-  border-radius:3px;
-  box-shadow:0 6px 28px rgba(40,28,18,.14);
-  container-type:inline-size;
-}
-
-/* ══════════════════════════════════
-   TIPO 1 — TEXTO PURO
-   ══════════════════════════════════ */
-.post.text-post {
-  background:#f8f6f3;
-}
-.text-post .bg-texture {
-  position:absolute; inset:0;
-  background: radial-gradient(ellipse at 70% 30%, #ede8df 0%, #f8f6f3 70%);
-}
-.text-post .top-label {
-  position:absolute; top:6cqi; left:0; right:0; text-align:center;
-  font-family:'Arsenal SC',sans-serif;
-  font-size:1.5cqi; letter-spacing:.22em; color:#c9a96e;
-}
-.text-post .rule-top {
-  position:absolute; top:9.2cqi; left:50%; transform:translateX(-50%);
-  width:10cqi; height:1px; background:#c9a96e;
-}
-.text-post .content {
-  position:absolute; inset:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:0 8cqi;
-  text-align:center;
-}
-.text-post .accent {
-  font-family:'Instrument Serif',serif; font-style:italic;
-  font-size:4.2cqi; color:#9a8065; line-height:1.15; margin-bottom:.5cqi;
-}
-.text-post .headline {
-  font-family:'Italiana',serif;
-  font-size:8.8cqi; color:#3a2e24; line-height:1.05; margin-bottom:2.2cqi;
-}
-.text-post .rule-mid {
-  width:8cqi; height:1px; background:#c9a96e; margin-bottom:2cqi;
-}
-.text-post .body {
-  font-family:'Jura',sans-serif; font-weight:300;
-  font-size:2.0cqi; color:#7a6550; line-height:1.7; letter-spacing:.04em;
-}
-.text-post .bottom-label {
-  position:absolute; bottom:5.5cqi; left:0; right:0; text-align:center;
-  font-family:'Arsenal SC',sans-serif;
-  font-size:1.3cqi; letter-spacing:.25em; color:#c0ad90;
-}
-
-/* ══════════════════════════════════
-   TIPO 2 — FOTO FULL-BLEED (Layout B — Ivory Float)
-   ══════════════════════════════════ */
-.post.photo-post .photo-area {
-  position:absolute; inset:0;
-  /* placeholder aquecido — dentista substitui pela foto real no Canva */
-  background: linear-gradient(160deg, #d4c8b8 0%, #b8a892 40%, #a09078 100%);
-  display:flex; align-items:center; justify-content:center;
-}
-.post.photo-post .photo-hint {
-  text-align:center;
-  opacity:.45;
-}
-.post.photo-post .photo-hint svg { display:block; margin:0 auto 1cqi; }
-.post.photo-post .photo-hint span {
-  font-family:'Arsenal SC',sans-serif;
-  font-size:1.6cqi; letter-spacing:.18em; color:#fff;
-}
-
-/* Ivory Float panel */
-.post.photo-post .panel {
-  position:absolute; bottom:0; left:0; right:0; height:35%;
+/* ── FOTO (Ivory Float) ────────────────────── */
+.pp .photo { position:absolute; inset:0;
+  background:linear-gradient(150deg,#d6cabb 0%,#b8a68e 45%,#9e8870 100%);
+  display:flex; align-items:center; justify-content:center; }
+.pp .hint { text-align:center; opacity:.38; }
+.pp .hint svg { display:block; margin:0 auto 14px; }
+.pp .hint span { font-family:'Arsenal SC',sans-serif; font-size:22px;
+  letter-spacing:.20em; color:#fff; display:block; margin-top:10px; }
+.pp .panel { position:absolute; bottom:0; left:0; right:0; height:472px;
   background:linear-gradient(to bottom,
-    rgba(240,235,226,0) 0%,
-    rgba(240,235,226,.90) 9%,
-    rgba(240,235,226,.97) 100%
-  );
-}
-.post.photo-post .text-block {
-  position:absolute; bottom:0; left:0; right:0; height:35%;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding-top:2.5cqi;
-}
-.photo-post .p-label {
-  font-family:'Arsenal SC',sans-serif;
-  font-size:1.5cqi; letter-spacing:.20em; color:#9a8065; margin-bottom:1.0cqi;
-}
-.photo-post .p-rule { width:8cqi; height:1px; background:#c9a96e; margin-bottom:.9cqi; }
-.photo-post .p-accent {
-  font-family:'Instrument Serif',serif; font-style:italic;
-  font-size:3.6cqi; color:#3a3028; line-height:1.1; margin-bottom:.2cqi;
-}
-.photo-post .p-headline {
-  font-family:'Italiana',serif;
-  font-size:7.0cqi; color:#2a1e16; line-height:1.0; margin-bottom:.9cqi;
-}
-.photo-post .p-body {
-  font-family:'Jura',sans-serif; font-weight:300;
-  font-size:1.85cqi; color:#7a6550; line-height:1.55; letter-spacing:.04em; text-align:center;
-}
-</style>
+    rgba(240,235,226,0) 0%, rgba(240,235,226,.91) 10%,
+    rgba(240,235,226,.97) 100%); }
+.pp .tb { position:absolute; bottom:0; left:0; right:0; height:472px;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding-top:40px; }
+.pp .p-lbl { font-family:'Arsenal SC',sans-serif; font-size:21px;
+  letter-spacing:.20em; color:#9a8065; margin-bottom:16px; }
+.pp .p-rule { width:88px; height:1px; background:#c9a96e; margin-bottom:14px; }
+.pp .p-accent { font-family:'Instrument Serif',serif; font-style:italic;
+  font-size:54px; color:#3a3028; line-height:1.1; margin-bottom:4px; }
+.pp .p-head { font-family:'Italiana',serif; font-size:98px; color:#2a1e16;
+  line-height:1.0; margin-bottom:16px; }
+.pp .p-body { font-family:'Jura',sans-serif; font-weight:300; font-size:28px;
+  color:#7a6550; line-height:1.6; letter-spacing:.04em; text-align:center; }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#e8e4df; padding:48px 40px; display:block; }
+    header { text-align:center; margin-bottom:40px; }
+    .eyebrow { font-family:'Arsenal SC',sans-serif; font-size:12px;
+      letter-spacing:.28em; color:#c9a96e; margin-bottom:10px; }
+    h1 { font-family:'Italiana',serif; font-size:38px; color:#3a2e24;
+      font-weight:400; }
+    .sub { font-size:13px; color:#9a8065; letter-spacing:.06em; margin-top:6px; }
+    .rule { width:100px; height:1px; background:#c9a96e; margin:16px auto 0; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+      max-width:1440px; margin:0 auto; }
+    .cell { width:100%; aspect-ratio:1080/1350; position:relative;
+      overflow:hidden; border-radius:3px;
+      box-shadow:0 4px 24px rgba(40,28,18,.14); }
+    .scaler { position:absolute; top:0; left:0;
+      width:1080px; height:1350px; transform-origin:top left; }
+    </style>
 </head>
 <body>
-
 <header>
-  <div class="eyebrow">PACK CLÍNICA EM DESTAQUE — ESPECIALIDADE 02</div>
+  <div class="eyebrow">PACK CLÍNICA EM DESTAQUE</div>
   <h1>Lentes de Contato Dental</h1>
-  <div class="sub">Paleta Ivory & Gold · Layout B — Ivory Float · Grid 3×4</div>
+  <div class="sub">Lentes de Contato Dental · Paleta Ivory & Gold · 12 posts</div>
   <div class="rule"></div>
 </header>
-
-<div class="grid">
-
-  <!-- POST 01 — TEXTO: Posicionamento -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">LENTES DE CONTATO DENTAL</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">O sorriso que você</div>
-      <div class="headline">sempre sonhou.</div>
-      <div class="rule-mid"></div>
-      <div class="body">Lentes de porcelana ultrafinas que<br>redesenham seu sorriso preservando<br>a estrutura natural dos dentes.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+<div class="grid" id="grid">
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">O sorriso que você</div>
+    <div class="headline">sempre sonhou.</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 02 — FOTO: Resultado -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Resultado</div>
-      <div class="p-headline">Transformador</div>
-      <div class="p-body">Naturalidade e luminosidade em<br>cada detalhe do seu sorriso.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Resultado</div>
+    <div class="p-head">Transformador</div>
   </div>
-
-  <!-- POST 03 — TEXTO: Naturalidade -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">LENTES DE CONTATO DENTAL</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">Beleza que parece</div>
-      <div class="headline">Natural.</div>
-      <div class="rule-mid"></div>
-      <div class="body">Lentes com espessura de 0,3 mm —<br>tão finas que reproduzem a<br>translucidez do esmalte natural.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">Beleza que parece</div>
+    <div class="headline">Natural.</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 04 — FOTO: Procedimento -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Precisão</div>
-      <div class="p-headline">Artesanal</div>
-      <div class="p-body">Cada lente modelada sob medida<br>para o seu rosto e personalidade.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Precisão</div>
+    <div class="p-head">Artesanal</div>
   </div>
-
-  <!-- POST 05 — TEXTO: Durabilidade -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">LENTES DE CONTATO DENTAL</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">Um investimento que</div>
-      <div class="headline">Dura anos.</div>
-      <div class="rule-mid"></div>
-      <div class="body">Com os cuidados corretos, suas lentes<br>de porcelana duram entre 15 e<br>20 anos com a mesma qualidade.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">Um investimento que</div>
+    <div class="headline">Dura anos.</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 06 — FOTO: Personalização -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Feito para</div>
-      <div class="p-headline">Você.</div>
-      <div class="p-body">Cor, forma e tamanho escolhidos<br>em conjunto com você e seu dentista.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Feito para</div>
+    <div class="p-head">Você.</div>
   </div>
-
-  <!-- POST 07 — TEXTO: Mito -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">MITO OU VERDADE?</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">Lentes desgastam</div>
-      <div class="headline">os dentes?</div>
-      <div class="rule-mid"></div>
-      <div class="body">Mito. Com a técnica minimamente<br>invasiva, o preparo é mínimo ou<br>inexistente — preservando seu dente.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">Lentes desgastam</div>
+    <div class="headline">os dentes?</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 08 — FOTO: Antes e depois -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Antes e</div>
-      <div class="p-headline">Depois.</div>
-      <div class="p-body">A transformação que você<br>merecia aconteceu aqui.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Antes e</div>
+    <div class="p-head">Depois.</div>
   </div>
-
-  <!-- POST 09 — TEXTO: FAQ -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">PERGUNTAS FREQUENTES</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">Dói fazer</div>
-      <div class="headline">Lentes?</div>
-      <div class="rule-mid"></div>
-      <div class="body">Não. O procedimento é realizado<br>com anestesia local e é totalmente<br>confortável do início ao fim.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">Dói fazer</div>
+    <div class="headline">Lentes?</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 10 — FOTO: Sorriso confiante -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Sorrir sem</div>
-      <div class="p-headline">Esconder.</div>
-      <div class="p-body">Porque confiança começa<br>no seu sorriso.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Sorrir sem</div>
+    <div class="p-head">Esconder.</div>
   </div>
-
-  <!-- POST 11 — TEXTO: Manifesto -->
-  <div class="post text-post">
-    <div class="bg-texture"></div>
-    <div class="top-label">LENTES DE CONTATO DENTAL</div>
-    <div class="rule-top"></div>
-    <div class="content">
-      <div class="accent">Não é sobre</div>
-      <div class="headline">Perfeição.</div>
-      <div class="rule-mid"></div>
-      <div class="body">É sobre ter o sorriso que sempre<br>foi seu — só esperando ser<br>revelado com o tratamento certo.</div>
-    </div>
-    <div class="bottom-label">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post tp">
+  <div class="bg"></div>
+  <div class="top-lbl">LENTES DE CONTATO DENTAL</div>
+  <div class="rule-t"></div>
+  <div class="content">
+    <div class="accent">Não é sobre</div>
+    <div class="headline">Perfeição.</div>
+    <div class="rule-m"></div>
   </div>
-
-  <!-- POST 12 — FOTO: CTA -->
-  <div class="post photo-post">
-    <div class="photo-area">
-      <div class="photo-hint">
-        <svg width="7cqi" height="7cqi" viewBox="0 0 48 48" fill="none">
-          <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
-          <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
-          <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <span>SUA FOTO AQUI</span>
-      </div>
-    </div>
-    <div class="panel"></div>
-    <div class="text-block">
-      <div class="p-label">LENTES DE CONTATO DENTAL</div>
-      <div class="p-rule"></div>
-      <div class="p-accent">Agende sua</div>
-      <div class="p-headline">Avaliação</div>
-      <div class="p-body">O primeiro passo para o sorriso<br>dos seus sonhos é uma conversa.</div>
-    </div>
+  <div class="bot-lbl">@SUACLINICA</div>
+</div></div></div>
+<div class="cell"><div class="scaler"><div class="post pp">
+  <div class="photo"><div class="hint"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="12" width="40" height="30" rx="4" stroke="white" stroke-width="2.5"/>
+  <circle cx="24" cy="27" r="8" stroke="white" stroke-width="2.5"/>
+  <path d="M16 12l3-6h10l3 6" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>SUA FOTO</span></div></div>
+  <div class="panel"></div>
+  <div class="tb">
+    <div class="p-lbl">LENTES DE CONTATO DENTAL</div>
+    <div class="p-rule"></div>
+    <div class="p-accent">Agende sua</div>
+    <div class="p-head">Avaliação</div>
   </div>
+</div></div></div>
 
 </div>
+<script>
+function scaleAll() {
+  document.querySelectorAll('.cell').forEach(cell => {
+    const w = cell.offsetWidth;
+    const scale = w / 1080;
+    cell.querySelector('.scaler').style.transform = `scale(${scale})`;
+  });
+}
+scaleAll();
+window.addEventListener('resize', scaleAll);
+</script>
 </body>
 </html>

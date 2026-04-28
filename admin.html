@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin &mdash; Pack Cl&iacute;nica em Destaque</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --border: #2a2a2a;
+            --text: #e0e0e0;
+            --muted: #777;
+            --gold: #c9a96e;
+            --green: #4ade80;
+            --red: #f87171;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* LOGIN GATE */
+        .login-gate {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .login-gate h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        .login-gate input {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 14px;
+            width: 280px;
+            text-align: center;
+        }
+        .login-gate button {
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .login-error { color: var(--red); font-size: 12px; display: none; }
+
+        /* ADMIN PANEL */
+        .admin { display: none; }
+        .admin.active { display: block; }
+
+        .admin-header {
+            padding: 16px 24px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .admin-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+        .admin-header .status {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .admin-header .status.saved { color: var(--green); }
+
+        .publish-btn {
+            background: var(--green);
+            color: #000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .publish-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(74,222,128,0.3); }
+        .publish-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .admin-body { padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .img-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .img-card:hover { border-color: rgba(201,169,110,0.4); }
+        .img-card .preview {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-size: cover;
+            background-position: center;
+            background-color: #222;
+            position: relative;
+            cursor: pointer;
+        }
+        .img-card .preview .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .img-card .preview:hover .overlay { opacity: 1; }
+        .img-card .info {
+            padding: 12px 14px;
+        }
+        .img-card .info .label {
+            font-size: 11px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .img-card .info .key {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: monospace;
+        }
+        .img-card .url-input {
+            width: 100%;
+            background: var(--bg);
+            border: none;
+            border-top: 1px solid var(--border);
+            padding: 10px 14px;
+            color: var(--text);
+            font-size: 11px;
+            font-family: monospace;
+        }
+        .img-card .url-input:focus { outline: 1px solid var(--gold); }
+        .img-card.changed { border-color: var(--gold); }
+        .img-card.changed .label::after {
+            content: ' (alterado)';
+            color: var(--gold);
+            font-style: italic;
+            text-transform: none;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 24px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            padding: 32px;
+        }
+        .modal h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+        .modal .modal-preview {
+            width: 100%;
+            aspect-ratio: 4/5;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #222;
+            margin-bottom: 16px;
+        }
+        .modal input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .modal input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+        .modal .btn-row { display: flex; gap: 8px; justify-content: flex-end; }
+        .modal .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 6px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .modal .btn-save {
+            background: var(--gold);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--green);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transform: translateY(100px);
+            transition: transform 0.3s;
+            z-index: 200;
+        }
+        .toast.show { transform: translateY(0); }
+
+        .instructions {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .instructions h4 { color: var(--gold); margin-bottom: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .instructions p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+        .instructions code { background: var(--bg); padding: 2px 6px; border-radius: 3px; font-size: 12px; color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-gate" id="loginGate">
+    <h1>Admin &mdash; Pack Cl&iacute;nica em Destaque</h1>
+    <input type="password" id="pwdInput" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter') doLogin()">
+    <input type="password" id="tokenInput" placeholder="GitHub Token (ghp_...)" style="margin-top: -8px;" onkeydown="if(event.key==='Enter') doLogin()">
+    <button onclick="doLogin()">Entrar</button>
+    <div class="login-error" id="loginError">Senha incorreta</div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin" id="adminPanel">
+    <div class="admin-header">
+        <div>
+            <h1>Imagens da Landing Page</h1>
+            <div class="status" id="statusText">Nenhuma altera&ccedil;&atilde;o</div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="publish-btn" id="publishBtn" disabled onclick="publishChanges()">Publicar Altera&ccedil;&otilde;es</button>
+        </div>
+    </div>
+
+    <div class="admin-body">
+        <div class="instructions">
+            <h4>Como usar</h4>
+            <p>Clique em qualquer imagem para trocar. Cole a nova URL (Canva export, Unsplash, ou qualquer link de imagem). Ao clicar em <strong>Publicar</strong>, as altera&ccedil;&otilde;es v&atilde;o direto para o site <code>clinicaemdestaque.meiocomunica.com.br</code>.</p>
+        </div>
+
+        <div class="section-label">Hero &mdash; Grid Principal</div>
+        <div class="section-title">Imagens da Primeira Dobra</div>
+        <div class="img-grid" id="heroGrid"></div>
+
+        <div class="section-label">Se&ccedil;&atilde;o Ponte</div>
+        <div class="section-title">3 Fotos de Preview</div>
+        <div class="img-grid" id="ponteGrid"></div>
+
+        <div class="section-label">Especialidades</div>
+        <div class="section-title">Cards de Especialidade</div>
+        <div class="img-grid" id="specGrid"></div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h3 id="modalTitle">Trocar imagem</h3>
+        <img class="modal-preview" id="modalPreview" src="" alt="Preview">
+        <input type="text" id="modalInput" placeholder="Cole a nova URL da imagem aqui...">
+        <div style="font-size: 11px; color: var(--muted); margin-bottom: 16px;">
+            Formatos aceitos: URL do Canva export, Unsplash, ou qualquer link direto de imagem (jpg, png, webp)
+        </div>
+        <div class="btn-row">
+            <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            <button class="btn-save" onclick="saveImage()">Salvar</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const ADMIN_PASSWORD = 'meio2026';
+let GITHUB_TOKEN = '';  // Preenchido no login
+const GITHUB_REPO = 'henriquebsilva1990/clinica-em-destaque';
+const FILE_PATH = 'index.html';
+
+// Image definitions with labels
+const IMAGE_DEFS = {
+    hero: [
+        { key: 'hero_sorriso', label: 'Sorriso / Lentes', desc: 'Mulher sorrindo - post Lentes de Contato' },
+        { key: 'hero_clinica', label: 'Cl\u00ednica / Estrutura', desc: 'Interior do consult\u00f3rio' },
+        { key: 'hero_tratamento', label: 'Tratamento Facial', desc: 'Harmoniza\u00e7\u00e3o Orofacial' },
+        { key: 'hero_dentista', label: 'Dentista / Equipe', desc: 'Retrato do profissional' },
+        { key: 'hero_antes_depois', label: 'Antes & Depois', desc: 'Close de sorriso perfeito' },
+    ],
+    ponte: [
+        { key: 'ponte_1', label: 'Foto 1', desc: 'Primeira foto da se\u00e7\u00e3o ponte' },
+        { key: 'ponte_2', label: 'Foto 2', desc: 'Segunda foto (offset)' },
+        { key: 'ponte_3', label: 'Foto 3', desc: 'Terceira foto da se\u00e7\u00e3o' },
+    ],
+    spec: [
+        { key: 'spec_harmonizacao', label: 'Harmoniza\u00e7\u00e3o', desc: 'Card de Harmoniza\u00e7\u00e3o Orofacial' },
+        { key: 'spec_lentes', label: 'Lentes de Contato', desc: 'Card de Lentes de Contato Dental' },
+        { key: 'spec_implantes', label: 'Implantodontia', desc: 'Card de Implantodontia' },
+    ]
+};
+
+// Current image state (loaded from index.html)
+let currentImages = {};
+let originalImages = {};
+let changedKeys = new Set();
+let activeModalKey = null;
+
+// ============================================================
+// LOGIN
+// ============================================================
+function doLogin() {
+    const pwd = document.getElementById('pwdInput').value;
+    const token = document.getElementById('tokenInput').value.trim();
+    if (pwd === ADMIN_PASSWORD && token.startsWith('ghp_')) {
+        GITHUB_TOKEN = token;
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('active');
+        loadCurrentImages();
+    } else {
+        document.getElementById('loginError').style.display = 'block';
+        if (!token.startsWith('ghp_')) {
+            document.getElementById('loginError').textContent = 'Token inv\u00e1lido (deve come\u00e7ar com ghp_)';
+        }
+    }
+}
+
+// ============================================================
+// LOAD IMAGES FROM GITHUB
+// ============================================================
+async function loadCurrentImages() {
+    try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+            headers: { 'Authorization': `token ${GITHUB_TOKEN}` }
+        });
+        const data = await res.json();
+        const content = atob(data.content.replace(/\n/g, ''));
+
+        // Parse PACK_IMAGES from the HTML
+        const match = content.match(/const PACK_IMAGES = \{([\s\S]*?)\};/);
+        if (match) {
+            const entries = match[1].matchAll(/'?(\w+)'?\s*:\s*'([^']+)'/g);
+            for (const e of entries) {
+                currentImages[e[1]] = e[2];
+                originalImages[e[1]] = e[2];
+            }
+        }
+
+        renderGrids();
+    } catch (err) {
+        showToast('Erro ao carregar imagens: ' + err.message);
+    }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderGrids() {
+    renderGrid('heroGrid', IMAGE_DEFS.hero);
+    renderGrid('ponteGrid', IMAGE_DEFS.ponte);
+    renderGrid('specGrid', IMAGE_DEFS.spec);
+}
+
+function renderGrid(containerId, defs) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    defs.forEach(def => {
+        const url = currentImages[def.key] || '';
+        const changed = changedKeys.has(def.key);
+        const card = document.createElement('div');
+        card.className = 'img-card' + (changed ? ' changed' : '');
+        card.innerHTML = `
+            <div class="preview" style="background-image: url('${url}')" onclick="openModal('${def.key}')">
+                <div class="overlay">Trocar imagem</div>
+            </div>
+            <div class="info">
+                <div class="label">${def.label}</div>
+                <div class="key">${def.key}</div>
+            </div>
+            <input class="url-input" value="${url}" readonly>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(key) {
+    activeModalKey = key;
+    const def = [...IMAGE_DEFS.hero, ...IMAGE_DEFS.ponte, ...IMAGE_DEFS.spec].find(d => d.key === key);
+    document.getElementById('modalTitle').textContent = 'Trocar: ' + (def ? def.label : key);
+    document.getElementById('modalPreview').src = currentImages[key] || '';
+    document.getElementById('modalInput').value = currentImages[key] || '';
+    document.getElementById('modalOverlay').classList.add('active');
+
+    // Live preview on paste
+    const input = document.getElementById('modalInput');
+    input.oninput = () => {
+        document.getElementById('modalPreview').src = input.value;
+    };
+    input.focus();
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    activeModalKey = null;
+}
+
+function saveImage() {
+    const newUrl = document.getElementById('modalInput').value.trim();
+    if (!newUrl || !activeModalKey) return;
+
+    currentImages[activeModalKey] = newUrl;
+
+    if (newUrl !== originalImages[activeModalKey]) {
+        changedKeys.add(activeModalKey);
+    } else {
+        changedKeys.delete(activeModalKey);
+    }
+
+    updateStatus();
+    renderGrids();
+    closeModal();
+    showToast('Imagem atualizada');
+}
+
+// ============================================================
+// PUBLISH TO GITHUB
+// ============================================================
+async function publishChanges() {
+    if (changedKeys.size === 0) return;
+
+    const btn = document.getElementById('publishBtn');
+    btn.disabled = true;
+    btn.textContent = 'Publicando...';
+
+    try {
+        // 1. Get current file from GitHub
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+            headers: { 'Authorization': `token ${GITHUB_TOKEN}` }
+        });
+        const data = await res.json();
+        let content = atob(data.content.replace(/\n/g, ''));
+        const sha = data.sha;
+
+        // 2. Replace each changed image URL in the PACK_IMAGES block
+        for (const key of changedKeys) {
+            const oldUrl = originalImages[key];
+            const newUrl = currentImages[key];
+            if (oldUrl && newUrl) {
+                // Replace in the PACK_IMAGES config
+                content = content.replace(
+                    new RegExp(`(${key}\\s*:\\s*')${escapeRegex(oldUrl)}'`),
+                    `$1${newUrl}'`
+                );
+            }
+        }
+
+        // 3. Push updated file
+        const pushRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `token ${GITHUB_TOKEN}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: `Atualizar imagens: ${[...changedKeys].join(', ')}`,
+                content: btoa(unescape(encodeURIComponent(content))),
+                sha: sha
+            })
+        });
+
+        if (pushRes.ok) {
+            // Update originals
+            for (const key of changedKeys) {
+                originalImages[key] = currentImages[key];
+            }
+            changedKeys.clear();
+            updateStatus();
+            renderGrids();
+            showToast('Publicado com sucesso! O site atualiza em ~1 minuto.');
+        } else {
+            const err = await pushRes.json();
+            showToast('Erro: ' + (err.message || 'Falha ao publicar'));
+        }
+    } catch (err) {
+        showToast('Erro: ' + err.message);
+    }
+
+    btn.disabled = changedKeys.size === 0;
+    btn.textContent = 'Publicar Altera\u00e7\u00f5es';
+}
+
+function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+function updateStatus() {
+    const el = document.getElementById('statusText');
+    const btn = document.getElementById('publishBtn');
+    if (changedKeys.size > 0) {
+        el.textContent = changedKeys.size + ' imagem(ns) alterada(s)';
+        el.className = 'status';
+        btn.disabled = false;
+    } else {
+        el.textContent = 'Tudo publicado';
+        el.className = 'status saved';
+        btn.disabled = true;
+    }
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Close modal on overlay click
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+════════════════════════════════════════════════════════════════
+PACK CLÍNICA EM DESTAQUE — ESPECIALIDADE 02
+Lentes de Contato Dental · Paleta Ivory & Gold
+Briefing de Copy para Legendas
+Henrique Barbosa / Meio Comunica
+════════════════════════════════════════════════════════════════
+
+PÚBLICO-ALVO
+Mulheres e homens 28–48 anos. Já pesquisaram sobre lentes.
+Têm insegurança com o sorriso mas temem procedimentos invasivos.
+Valorizam estética natural, não o "dente de tevê". Comparam preço.
+
+VOZ DA MARCA
+Premium, acolhedora, educativa sem ser técnica demais.
+Nunca: excessivamente clínico, imperativo, alarmista.
+Sempre: confiante, próximo, sofisticado.
+
+CTA PADRÃO SUGERIDO
+→ Link na bio para agendamento
+→ "Me chama no direct"
+→ "Agende sua avaliação gratuita"
+
+════════════════════════════════════════════════════════════════
+
+POST 01 · lentes_01_posicionamento.html
+TIPO: Texto puro · POST DE POSICIONAMENTO
+ARTE: "O sorriso que você / sempre sonhou."
+OBJETIVO: Apresentar a especialidade, gerar identificação.
+BRIEFING:
+  Legenda que conecta emocionalmente com quem já sonhou em ter
+  um sorriso diferente mas nunca soube que era possível de forma
+  conservadora. Foco na transformação de vida, não no procedimento.
+  Mencionar que as lentes são feitas sob medida.
+GANCHO SUGERIDO: Começar com uma pergunta ou afirmação sobre
+  esconder o sorriso em fotos.
+TAMANHO: Médio (150–200 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 02 · lentes_02_resultado.html
+TIPO: Foto editável · RESULTADO/TRANSFORMAÇÃO
+ARTE: "Resultado / Transformador"
+OBJETIVO: Mostrar resultado real, gerar prova social.
+BRIEFING:
+  Legenda para acompanhar foto de antes/depois do paciente.
+  Descrever brevemente a queixa inicial e o resultado alcançado.
+  Tom: celebração do paciente, sem expor dados privados.
+  Incluir CTA para agendamento.
+TAMANHO: Curto (80–120 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 03 · lentes_03_naturalidade.html
+TIPO: Texto puro · EDUCATIVO — NATURALIDADE
+ARTE: "Beleza que parece / Natural."
+OBJETIVO: Quebrar objeção de que lente parece artificial.
+BRIEFING:
+  Educar sobre a aparência natural das lentes de porcelana atuais.
+  Comparar com gerações anteriores (porcelana branca exagerada).
+  Foco na translucidez e personalização de cor.
+  Mencionar espessura ultrafina sem parecer técnico.
+TAMANHO: Médio (150–180 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 04 · lentes_04_precisao.html
+TIPO: Foto editável · PROCESSO/PROCEDIMENTO
+ARTE: "Precisão / Artesanal"
+OBJETIVO: Mostrar cuidado e atenção do profissional.
+BRIEFING:
+  Legenda para foto do procedimento ou da modelagem das lentes.
+  Transmitir que cada detalhe é pensado individualmente.
+  Linguagem artesanal/premium — como um alfaiate de sorrisos.
+  Pode mencionar o laboratório parceiro se houver.
+TAMANHO: Curto (80–110 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 05 · lentes_05_durabilidade.html
+TIPO: Texto puro · EDUCATIVO — DURABILIDADE
+ARTE: "Um investimento que / Dura anos."
+OBJETIVO: Justificar valor do tratamento, quebrar objeção de preço.
+BRIEFING:
+  Reencadrar o custo como investimento de longo prazo.
+  Mencionar durabilidade (15–20 anos) com cuidados corretos.
+  Comparar com gastos acumulados em outros procedimentos menores.
+  Tom: consultivo, não defensivo com o preço.
+TAMANHO: Médio (140–170 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 06 · lentes_06_personalizado.html
+TIPO: Foto editável · PERSONALIZAÇÃO
+ARTE: "Feito para / Você."
+OBJETIVO: Reforçar exclusividade e customização.
+BRIEFING:
+  Legenda para foto de consulta ou do paciente escolhendo tom das lentes.
+  Falar sobre o processo de escolha conjunto (paciente + dentista).
+  Mencionar que levam em conta formato do rosto, tom de pele, estilo.
+  Humanizar a experiência de clínica.
+TAMANHO: Curto-médio (100–140 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 07 · lentes_07_mito.html
+TIPO: Texto puro · MITO OU VERDADE
+ARTE: "Lentes desgastam / os dentes?"
+OBJETIVO: Quebrar maior objeção — medo de desgaste dental.
+BRIEFING:
+  Desmistificar de forma clara e educativa.
+  Explicar técnica minimamente invasiva vs. técnica antiga.
+  Mencionar que hoje existe lente sem preparo (no-prep) em casos selecionados.
+  Tom: clínico mas acessível, sem julgamento de quem tem esse medo.
+TAMANHO: Médio (160–200 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 08 · lentes_08_antes_depois.html
+TIPO: Foto editável · ANTES E DEPOIS
+ARTE: "Antes e / Depois."
+OBJETIVO: Prova social visual máxima.
+BRIEFING:
+  Legenda para foto de antes/depois de paciente real.
+  Breve contexto da queixa ("paciente chegou com...").
+  Resultado em termos de impacto na vida, não só estético.
+  CTA direto para agendamento.
+TAMANHO: Curto (70–100 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 09 · lentes_09_faq.html
+TIPO: Texto puro · FAQ — DOR
+ARTE: "Dói fazer / Lentes?"
+OBJETIVO: Eliminar medo de dor, maior barreira para agendamento.
+BRIEFING:
+  Responder de forma tranquilizadora e detalhada.
+  Explicar o uso de anestesia, etapas sem desconforto.
+  Mencionar recuperação pós-procedimento (mínima).
+  Finalizar convidando para tirar outras dúvidas no direct.
+TAMANHO: Médio (140–170 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 10 · lentes_10_confianca.html
+TIPO: Foto editável · EMOCIONAL — CONFIANÇA
+ARTE: "Sorrir sem / Esconder."
+OBJETIVO: Conexão emocional — impacto do sorriso na autoestima.
+BRIEFING:
+  Legenda emocional para foto de paciente sorrindo naturalmente.
+  Falar sobre o impacto do sorriso em momentos importantes da vida:
+  entrevista, fotos, relacionamentos, apresentações.
+  Tom: empático, pessoal, inspirador.
+TAMANHO: Médio (130–160 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 11 · lentes_11_manifesto.html
+TIPO: Texto puro · MANIFESTO DE MARCA
+ARTE: "Não é sobre / Perfeição."
+OBJETIVO: Diferenciar a clínica — filosofia de tratamento humano.
+BRIEFING:
+  Manifesto sobre a filosofia da clínica: não é sobre padrão de beleza,
+  é sobre revelar o melhor de cada sorriso único.
+  Tom mais poético e editorial — o mais sofisticado da série.
+  Pode falar em 1ª pessoa da clínica.
+TAMANHO: Médio (150–190 palavras)
+
+────────────────────────────────────────────────────────────────
+
+POST 12 · lentes_12_cta.html
+TIPO: Foto editável · CTA PRINCIPAL
+ARTE: "Agende sua / Avaliação"
+OBJETIVO: Converter seguidores em pacientes.
+BRIEFING:
+  CTA direto mas elegante — sem pressão, com acolhimento.
+  Mencionar que a avaliação é sem compromisso.
+  Detalhar o que acontece na primeira consulta (breve, tranquilizador).
+  Incluir todos os canais de contato: link bio, direct, WhatsApp.
+TAMANHO: Curto-médio (100–130 palavras)
+
+════════════════════════════════════════════════════════════════
+CARROSSÉIS (produção separada)
+
+CARROSSEL 01 — "5 Perguntas sobre Lentes de Contato Dental"
+  Slide 1: Capa — título + foto
+  Slides 2–6: 1 pergunta + resposta por slide
+  Slide 7: CTA
+
+CARROSSEL 02 — "Como é o processo de fazer lentes?"
+  Slide 1: Capa
+  Slides 2–6: Etapas (Consulta → Planejamento → Modelagem → Prova → Resultado)
+  Slide 7: CTA
+
+════════════════════════════════════════════════════════════════
+Henrique Barbosa · Meio Comunica · meiocomunica.com.br
