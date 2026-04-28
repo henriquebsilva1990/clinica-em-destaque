@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lentes — Comparação de Variantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@1&family=Jura:wght@300;400&family=Arsenal+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f0ece7;
+    padding: 60px 40px;
+    font-family: 'Jura', sans-serif;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  header .eyebrow {
+    font-family: 'Arsenal SC', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: #c9a96e;
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-family: 'Italiana', serif;
+    font-size: 48px;
+    color: #3a2e24;
+    font-weight: 400;
+  }
+
+  header .subtitle {
+    font-size: 15px;
+    color: #9a8065;
+    letter-spacing: 0.06em;
+    margin-top: 8px;
+  }
+
+  .gold-rule {
+    width: 120px;
+    height: 1px;
+    background: #c9a96e;
+    margin: 20px auto 0;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    max-width: 1740px;
+    margin: 0 auto;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Post frame — scaled to fit (maintain 1080:1350 ratio) */
+  .post-frame {
+    width: 100%;
+    aspect-ratio: 1080 / 1350;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(40,28,18,0.18);
+  }
+
+  /* ── All post internals (shared) ── */
+  .photo {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1586511925558-a4c6376fe65f?w=1080&h=1350&fit=crop&crop=faces,top&q=90');
+    background-size: cover;
+    background-position: center top;
+    filter: saturate(1.08) sepia(0.12);
+  }
+
+  /* ── VARIANT A ── */
+  .var-a .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      transparent 52%,
+      rgba(32,22,14,0.15) 65%,
+      rgba(28,18,10,0.60) 80%,
+      rgba(24,14,8,0.86) 100%
+    );
+  }
+  .var-a .text-block {
+    position: absolute; bottom: 7%; left: 0; right: 0;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .var-a .label {
+    font-family: 'Arsenal SC', sans-serif;
+    font-size: 1.75cqi; letter-spacing: 0.22em; color: #c9a96e;
+    text-align: center; margin-bottom: 1.0cqi;
+  }
+  .var-a .rule { width: 9cqi; height: 1px; background: #c9a96e; margin-bottom: 0.9cqi; }
+  .var-a .accent {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 4.0cqi; color: #f5f0ea; text-align: center; line-height: 1.1; margin-bottom: 0.3cqi;
+  }
+  .var-a .headline {
+    font-family: 'Italiana', serif; font-size: 7.2cqi;
+    color: #fff; text-align: center; line-height: 1.0; margin-bottom: 1.1cqi;
+  }
+  .var-a .body {
+    font-family: 'Jura', sans-serif; font-weight: 300;
+    font-size: 2.2cqi; color: #c8baa8; text-align: center; line-height: 1.55; letter-spacing: 0.04em;
+  }
+
+  /* ── VARIANT B ── */
+  .var-b .panel {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 32.6%;
+    background: linear-gradient(to bottom,
+      rgba(240,235,226,0.0) 0%,
+      rgba(240,235,226,0.88) 8%,
+      rgba(240,235,226,0.96) 100%
+    );
+  }
+  .var-b .text-block {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 32.6%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding-top: 2.4cqi;
+  }
+  .var-b .label {
+    font-family: 'Arsenal SC', sans-serif;
+    font-size: 1.62cqi; letter-spacing: 0.20em; color: #9a8065;
+    text-align: center; margin-bottom: 0.9cqi;
+  }
+  .var-b .rule { width: 8cqi; height: 1px; background: #c9a96e; margin-bottom: 0.8cqi; }
+  .var-b .accent {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 3.85cqi; color: #3a3028; text-align: center; line-height: 1.1; margin-bottom: 0.15cqi;
+  }
+  .var-b .headline {
+    font-family: 'Italiana', serif; font-size: 6.8cqi;
+    color: #2a1e16; text-align: center; line-height: 1.0; margin-bottom: 1.0cqi;
+  }
+  .var-b .body {
+    font-family: 'Jura', sans-serif; font-weight: 300;
+    font-size: 2.0cqi; color: #7a6550; text-align: center; line-height: 1.6; letter-spacing: 0.04em;
+  }
+
+  /* ── VARIANT C ── */
+  .var-c .vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      transparent 70%,
+      rgba(18,12,8,0.18) 88%,
+      rgba(18,12,8,0.32) 100%
+    );
+  }
+  .var-c .text-block {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 38.5%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .var-c .label {
+    font-family: 'Arsenal SC', sans-serif;
+    font-size: 1.68cqi; letter-spacing: 0.22em; color: #c9a96e;
+    text-align: center; text-shadow: 0 2px 12px rgba(10,6,2,0.5);
+    margin-bottom: 1.0cqi;
+  }
+  .var-c .rule {
+    width: 7.4cqi; height: 1px; background: #c9a96e; margin-bottom: 1.2cqi;
+    box-shadow: 0 0 8px rgba(201,169,110,0.4);
+  }
+  .var-c .accent {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: 4.4cqi; color: #f0e8de; text-align: center; line-height: 1.05;
+    text-shadow: 0 2px 16px rgba(8,4,0,0.55); margin-bottom: 0.15cqi;
+  }
+  .var-c .headline {
+    font-family: 'Italiana', serif; font-size: 8.1cqi;
+    color: #fff; text-align: center; line-height: 1.0;
+    text-shadow: 0 3px 20px rgba(6,2,0,0.6);
+    margin-bottom: 1.4cqi;
+  }
+  .var-c .body {
+    font-family: 'Jura', sans-serif; font-weight: 300;
+    font-size: 2.05cqi; color: #ddd0be; text-align: center; line-height: 1.6;
+    letter-spacing: 0.05em; text-shadow: 0 1px 10px rgba(8,4,0,0.6);
+  }
+
+  /* ── Card labels ── */
+  .card-label {
+    text-align: center;
+  }
+  .card-label .var-name {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    color: #3a2e24;
+    font-weight: 400;
+  }
+  .card-label .var-desc {
+    font-size: 13px;
+    color: #9a8065;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">PACK CLÍNICA EM DESTAQUE — ESPECIALIDADE 02</div>
+  <h1>Lentes de Contato Dental</h1>
+  <div class="subtitle">Escolha a variante de layout full-bleed</div>
+  <div class="gold-rule"></div>
+</header>
+
+<div class="grid">
+
+  <!-- VARIANT A -->
+  <div class="card">
+    <div class="post-frame var-a">
+      <div class="photo"></div>
+      <div class="overlay"></div>
+      <div class="text-block">
+        <div class="label">LENTES DE CONTATO DENTAL</div>
+        <div class="rule"></div>
+        <div class="accent">Seu sorriso,</div>
+        <div class="headline">Sua Identidade</div>
+        <div class="body">Design personalizado que respeita<br>sua essência e eleva sua confiança.</div>
+      </div>
+    </div>
+    <div class="card-label">
+      <div class="var-name">A — Editorial Dark</div>
+      <div class="var-desc">Gradiente escuro + texto em branco</div>
+    </div>
+  </div>
+
+  <!-- VARIANT B -->
+  <div class="card">
+    <div class="post-frame var-b">
+      <div class="photo"></div>
+      <div class="panel"></div>
+      <div class="text-block">
+        <div class="label">LENTES DE CONTATO DENTAL</div>
+        <div class="rule"></div>
+        <div class="accent">Beleza que</div>
+        <div class="headline">Transforma</div>
+        <div class="body">Lentes ultrafinas que redesenham<br>seu sorriso com precisão artesanal.</div>
+      </div>
+    </div>
+    <div class="card-label">
+      <div class="var-name">B — Ivory Float</div>
+      <div class="var-desc">Painel creme flutuante + texto escuro</div>
+    </div>
+  </div>
+
+  <!-- VARIANT C -->
+  <div class="card">
+    <div class="post-frame var-c">
+      <div class="photo"></div>
+      <div class="vignette"></div>
+      <div class="text-block">
+        <div class="label">LENTES DE CONTATO DENTAL</div>
+        <div class="rule"></div>
+        <div class="accent">O sorriso que você</div>
+        <div class="headline">sempre sonhou.</div>
+        <div class="body">Transformação invisível. Resultado luminoso.</div>
+      </div>
+    </div>
+    <div class="card-label">
+      <div class="var-name">C — Ghost Minimal</div>
+      <div class="var-desc">Sem painel — texto puro com shadow</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

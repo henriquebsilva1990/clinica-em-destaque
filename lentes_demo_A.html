@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Lentes — Variante A: Editorial Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@1&family=Jura:wght@300;400&family=Arsenal+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e4df;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    font-family: sans-serif;
+  }
+
+  .post {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Full-bleed photo */
+  .photo {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1586511925558-a4c6376fe65f?w=1080&h=1350&fit=crop&crop=faces,top&q=90');
+    background-size: cover;
+    background-position: center top;
+    /* warm grade via sepia/saturate */
+    filter: saturate(1.08) sepia(0.12);
+  }
+
+  /* Dark gradient overlay — bottom 42% */
+  .overlay-dark {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 52%,
+      rgba(32, 22, 14, 0.15) 65%,
+      rgba(28, 18, 10, 0.60) 80%,
+      rgba(24, 14, 8, 0.86) 100%
+    );
+  }
+
+  /* Text zone — pinned to bottom */
+  .text-block {
+    position: absolute;
+    bottom: 88px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .label {
+    font-family: 'Arsenal SC', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    color: #c9a96e;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .gold-rule {
+    width: 100px;
+    height: 1px;
+    background: #c9a96e;
+    margin-bottom: 12px;
+  }
+
+  .accent {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 54px;
+    color: #f5f0ea;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .headline {
+    font-family: 'Italiana', serif;
+    font-size: 98px;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.0;
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+  }
+
+  .body-text {
+    font-family: 'Jura', sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    color: #c8baa8;
+    text-align: center;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="photo"></div>
+  <div class="overlay-dark"></div>
+  <div class="text-block">
+    <div class="label">LENTES DE CONTATO DENTAL</div>
+    <div class="gold-rule"></div>
+    <div class="accent">Seu sorriso,</div>
+    <div class="headline">Sua Identidade</div>
+    <div class="body-text">
+      Design personalizado que respeita<br>
+      sua essência e eleva sua confiança.
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Fotos Close-up Sorriso — Lentes de Contato Dental</title>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400&family=Arsenal+SC&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f0ece7; padding: 40px; font-family: 'Jura', sans-serif; }
+
+  header { text-align: center; margin-bottom: 36px; }
+  header .eyebrow { font-family: 'Arsenal SC', sans-serif; font-size: 12px;
+    letter-spacing: 0.28em; color: #c9a96e; margin-bottom: 8px; }
+  header h1 { font-family: 'Jura', sans-serif; font-size: 18px; color: #3a2e24;
+    font-weight: 300; letter-spacing: 0.08em; }
+  header p { font-size: 13px; color: #9a8065; margin-top: 6px; }
+  .rule { width: 80px; height: 1px; background: #c9a96e; margin: 14px auto 0; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 3px 16px rgba(40,28,18,0.09);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(40,28,18,0.16); }
+
+  /* Quadrado para melhor ver close-up de boca/sorriso */
+  .card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 60%;
+    display: block;
+    filter: saturate(1.06) sepia(0.08);
+  }
+
+  /* Preview em portrait também */
+  .card .portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center center;
+    display: none;
+  }
+
+  .card-info {
+    padding: 8px 12px 10px;
+    background: #faf8f5;
+    border-top: 1px solid #ede8e1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .num { font-size: 14px; color: #3a2e24; font-weight: 400; min-width: 24px; }
+  .card-id { font-size: 9px; color: #bbb; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">ESPECIALIDADE 02 — LENTES DE CONTATO DENTAL</div>
+  <h1>Seleção de Fotos — Close-up Sorriso</h1>
+  <p>Identifique as que mostram sorriso / dentes / boca / lábios</p>
+  <div class="rule"></div>
+</header>
+
+<div class="grid" id="grid">
+
+  <!-- Batch A: close-up / lips / smile candidates -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">01</span><span class="card-id">photo-1515377905703-c4788e51af15</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">02</span><span class="card-id">photo-1522071820081-009f0129c71c</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1592621385612-4d7129426394?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">03</span><span class="card-id">photo-1592621385612-4d7129426394</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1543332164-6e82f355badc?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">04</span><span class="card-id">photo-1543332164-6e82f355badc</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1498843053639-170ff2122f35?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">05</span><span class="card-id">photo-1498843053639-170ff2122f35</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">06</span><span class="card-id">photo-1509967419530-da38b4704bc6</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">07</span><span class="card-id">photo-1526510747491-58f928ec870f</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=440&h=440&fit=crop&crop=faces,center&q=85" alt="">
+    <div class="card-info"><span class="num">08</span><span class="card-id">photo-1534528741775-53994a69daeb</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=440&h=440&fit=crop&crop=faces,center&q=85" alt="">
+    <div class="card-info"><span class="num">09</span><span class="card-id">photo-1529626455594-4ff0802cfb7e</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">10</span><span class="card-id">photo-1560869713-7d0a29430803</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">11</span><span class="card-id">photo-1620916566398-39f1143ab7be</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">12</span><span class="card-id">photo-1506748686214-e9df14d4d9d0</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=440&h=440&fit=crop&crop=faces,center&q=85" alt="">
+    <div class="card-info"><span class="num">13</span><span class="card-id">photo-1570295999919-56ceb5ecca61</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=440&h=440&fit=crop&crop=faces,center&q=85" alt="">
+    <div class="card-info"><span class="num">14</span><span class="card-id">photo-1522337360788-8b13dee7a37e</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">15</span><span class="card-id">photo-1589571894960-20bbe2828d0a</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">16</span><span class="card-id">photo-1565688534245-05d6b5be184a</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">17</span><span class="card-id">photo-1628348068343-c6a848d2b6dd</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">18</span><span class="card-id">photo-1559757175-5700dde675bc</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">19</span><span class="card-id">photo-1522337660859-02fbefca4702</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">20</span><span class="card-id">photo-1535914254981-b5012eebbd15</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1581591524425-c7e0978865fc?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">21</span><span class="card-id">photo-1581591524425-c7e0978865fc</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1467533003447-e295ff1b0435?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">22</span><span class="card-id">photo-1467533003447-e295ff1b0435</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">23</span><span class="card-id">photo-1600334129128-685c5582fd35</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">24</span><span class="card-id">photo-1607346256330-dee7af15f7c5</span></div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=440&h=440&fit=crop&crop=center&q=85" alt="">
+    <div class="card-info"><span class="num">25</span><span class="card-id">photo-1606811971618-4486d14f3f99</span></div>
+  </div>
+
+</div>
+</body>
+</html>
